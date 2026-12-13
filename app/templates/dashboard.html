@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<h1>Dashboard</h1>
+<div class="grid">
+  <div class="card"><h2>{{ stats.total }}</h2>files analysed</div>
+  <div class="card"><h2>{{ stats.by_prediction.get('Benign', 0) }}</h2>predicted benign</div>
+  <div class="card"><h2>{{ stats.by_prediction.get('Ransomware', 0) }}</h2>predicted ransomware</div>
+</div>
+<h2>Risk levels of your scans</h2>
+<p>{% for level in ['Low','Medium','High','Critical'] %}
+<span class="badge {{ level }}">{{ level }}: {{ stats.by_risk.get(level, 0) }}</span> {% endfor %}</p>
+<h2>Recent scans</h2>
+{% include "scan_table.html" %}
+<p><a class="button" href="{{ url_for('scan') }}">Scan a file</a></p>
+{% endblock %}

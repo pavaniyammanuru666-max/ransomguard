@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RansomGuard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<nav><strong>RansomGuard</strong>
+{% if current_user %}
+  <a href="{{ url_for('dashboard') }}">Dashboard</a>
+  <a href="{{ url_for('scan') }}">Scan a file</a>
+  <a href="{{ url_for('history') }}">History</a>
+  <a href="{{ url_for('demo') }}">Dataset demo</a>
+  {% if current_user.role == 'admin' %}<a href="{{ url_for('admin_model') }}">Model</a>
+  <a href="{{ url_for('admin_logs') }}">Scan logs</a>{% endif %}
+  <span class="grow"></span><span>{{ current_user.username }}</span>
+  <form method="post" action="{{ url_for('logout') }}" class="inline">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button class="link">Log out</button></form>
+{% endif %}
+</nav>
+<main>
+{% with messages = get_flashed_messages() %}{% for m in messages %}<p class="flash">{{ m }}</p>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}
+</main>
+<footer>Academic project. Results describe a model's decision and are not proof that a file is safe or malicious.</footer>
+</body></html>

@@ -1,0 +1,15 @@
+body{font-family:system-ui,Segoe UI,sans-serif;margin:0;background:#f5f6f8;color:#1c1f26}
+nav{display:flex;gap:16px;align-items:center;padding:12px 24px;background:#1f2a44;color:#fff}
+nav a{color:#cfe0ff;text-decoration:none}.grow{flex:1}
+main{max-width:900px;margin:24px auto;padding:0 16px}
+.card{background:#fff;border-radius:8px;padding:16px;margin:12px 0;box-shadow:0 1px 3px #0002}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid h2{margin:0;font-size:2rem}
+label{display:block;margin:10px 0}input{display:block;margin-top:4px;padding:8px;width:100%;max-width:340px}
+button,.button{background:#2b5fd9;color:#fff;border:0;border-radius:6px;padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+button.link{background:none;color:#cfe0ff;padding:0}.inline{display:inline}
+table{width:100%;border-collapse:collapse;background:#fff}td,th{padding:7px 9px;border-bottom:1px solid #e3e5ea;text-align:left}
+.mono{font-family:Consolas,monospace;font-size:.85rem}.flash{background:#fff3cd;padding:10px;border-radius:6px}
+.badge{padding:2px 9px;border-radius:10px;color:#fff;font-size:.85rem}
+.Low{background:#2e8b57}.Medium{background:#d9a400}.High{background:#e07b00}.Critical{background:#c0392b}
+.bar{height:14px;border-radius:3px}.red{background:#e45756}.blue{background:#4c78a8}
+.note{background:#eef2ff;padding:10px;border-radius:6px}footer{text-align:center;color:#666;font-size:.85rem;padding:20px}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<h1>Score a stored dataset record</h1>
+<p>These are feature records from the newest (test) weeks of the dataset. No file is uploaded and nothing is run. Records were picked at random, so the model will not get every one right.</p>
+{% if n %}<form method="post" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label>Record <select name="record">{% for i in range(n) %}<option value="{{ i }}">Record {{ i + 1 }}</option>{% endfor %}</select></label>
+  <button>Score it</button></form>{% endif %}
+{% endblock %}

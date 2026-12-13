@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<h1>Scan a Windows file</h1>
+<form method="post" enctype="multipart/form-data" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label>File (.exe, .dll or .sys, up to 20 MB) <input type="file" name="file" required></label>
+  <button>Analyse</button></form>
+<p>The file is only read as data. It is never run.</p>
+{% endblock %}

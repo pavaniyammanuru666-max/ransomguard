@@ -1,0 +1,7 @@
+{% if recent is defined %}{% set rows = recent %}{% else %}{% set rows = scans %}{% endif %}
+{% if rows %}
+<table><tr><th>When</th><th>File</th><th>Prediction</th><th>Confidence</th><th>Risk</th><th>SHA-256</th></tr>
+{% for s in rows %}<tr><td>{{ s.scanned_at }}</td><td>{{ s.filename }}</td><td>{{ s.prediction }}</td>
+<td>{{ '%.3f'|format(s.confidence) }}</td><td><span class="badge {{ s.risk_level }}">{{ s.risk_level }}</span></td>
+<td class="mono">{{ s.sha256[:16] }}...</td></tr>{% endfor %}</table>
+{% else %}<p>No scans yet.</p>{% endif %}

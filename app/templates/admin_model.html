@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% block content %}
+<h1>Model information and performance</h1>
+{% if config %}<div class="card"><h2>Model in use</h2>
+<p class="mono">Version: {{ config.model_version }}<br>Trees: {{ config.trained_trees }}<br>Created: {{ config.created }}<br>
+Calibration: a = {{ '%.3f'|format(config.calibrator.a) }}, b = {{ '%.3f'|format(config.calibrator.b) }}</p>
+<p>Risk thresholds (calibrated score; level targets: Medium 5%, High 1%, Critical 0.1% of benign validation files):</p>
+<p>{% for level, t in config.risk_thresholds.items() %}<span class="badge {{ level }}">{{ level }} &ge; {{ '%.4f'|format(t) }}</span> {% endfor %}</p>
+<p>Model prediction rule: flagged as ransomware when the risk level is High or Critical.</p></div>
+{% else %}<p>Model information is not available yet (run scripts\\calibrate_and_risk.py).</p>{% endif %}
+{% if tests %}
+{% for rule, title in [('max_f1', 'Threshold with best F1 on validation'), ('fpr_1pct', 'Threshold allowing 1% false alarms on validation')] %}
+<h2>Test weeks: {{ title }}</h2>
+<table><tr><th>Metric</th>{% for name in tests %}<th>{{ name }}</th>{% endfor %}</tr>
+{% for key in ['pr_auc','roc_auc','precision','recall','f1','false_positive_rate','tp','fp','fn','tn','other_malware_flagged_as_ransomware'] %}
+<tr><td>{{ key }}</td>{% for name, r in tests.items() %}{% set v = r[rule][key] %}<td>{{ '%.4f'|format(v) if v is float else v }}</td>{% endfor %}</tr>{% endfor %}</table>
+{% endfor %}
+{% if tests.get('XGBoost') %}{% set m = tests['XGBoost']['max_f1'] %}
+<h2>XGBoost confusion matrix (test weeks, best-F1 threshold)</h2>
+<table style="max-width:420px"><tr><th></th><th>Predicted benign</th><th>Predicted ransomware</th></tr>
+<tr><th>Actually benign</th><td>{{ m.tn }}</td><td>{{ m.fp }}</td></tr>
+<tr><th>Actually ransomware</th><td>{{ m.fn }}</td><td>{{ m.tp }}</td></tr></table>{% endif %}
+<h2>Precision-recall curve (test weeks)</h2><img src="{{ url_for('admin_image', name='pr_curve_test.png') }}" alt="Precision-recall curve" style="max-width:100%">
+{% else %}<p>Test results are not available yet.</p>{% endif %}
+{% if risk %}<h2>Risk levels on the test weeks</h2>
+<table><tr><th>Level</th><th>Benign files</th><th>Ransomware files</th></tr>
+{% for level, v in risk['TEST'].items() %}<tr><td><span class="badge {{ level }}">{{ level }}</span></td><td>{{ v.benign }}</td><td>{{ v.ransomware }}</td></tr>{% endfor %}</table>
+<p>Other (non-ransomware) malware in the test weeks by level: {{ risk['TEST_other_malware'] }}. The risk level reflects how malware-like a file looks, not only ransomware.</p>{% endif %}
+<h2>Explanation charts</h2>
+<img src="{{ url_for('admin_image', name='shap_by_group.png') }}" alt="Influence by group" style="max-width:100%">
+<img src="{{ url_for('admin_image', name='shap_global_features.png') }}" alt="Top features" style="max-width:100%">
+{% endblock %}

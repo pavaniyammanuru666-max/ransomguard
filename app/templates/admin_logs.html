@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<h1>All scan logs</h1>
+{% if scans %}<table><tr><th>When</th><th>User</th><th>File</th><th>Prediction</th><th>Risk</th><th>Model</th><th>SHA-256</th></tr>
+{% for s in scans %}<tr><td>{{ s.scanned_at }}</td><td>{{ s.username }}</td><td>{{ s.filename }}</td><td>{{ s.prediction }}</td>
+<td><span class="badge {{ s.risk_level }}">{{ s.risk_level }}</span></td><td class="mono">{{ s.model_version }}</td><td class="mono">{{ s.sha256[:16] }}...</td></tr>{% endfor %}</table>
+{% else %}<p>No scans yet.</p>{% endif %}{% endblock %}

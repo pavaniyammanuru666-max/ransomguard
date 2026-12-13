@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block content %}
+<h1>Result for {{ f.filename }}</h1>
+{% if demo %}<p class="note">This is a <b>stored dataset record</b>, not an uploaded file. Dataset label: <b>{{ demo.label }}</b>.
+The model {{ 'agreed with' if demo.agreed else 'disagreed with' }} the dataset label for this record.</p>{% endif %}
+<div class="card">
+  <p><b>Prediction:</b> {{ r.prediction }}
+     &nbsp; <b>Risk level:</b> <span class="badge {{ r.risk_level }}">{{ r.risk_level }}</span></p>
+  <p><b>Confidence:</b> {{ '%.3f'|format(r.confidence) }} (calibrated, approximate in the middle range)</p>
+  <p class="mono">SHA-256: {{ f.sha256 }}<br>{% if f.size %}Size: {{ f.size }} bytes<br>{% endif %}Model: {{ r.model_version }}</p>
+</div>
+<h2>Features that influenced this score</h2>
+<p>Red bars pushed the score toward ransomware, blue bars toward benign. This describes the model's reasoning for this file only.</p>
+<table>
+{% for name, v in r.toward_ransomware %}<tr><td class="mono">{{ name }}</td><td><div class="bar red" style="width: {{ (100 * v / top)|round|int }}%"></div></td><td>{{ '%+.2f'|format(v) }}</td></tr>{% endfor %}
+{% for name, v in r.toward_benign %}<tr><td class="mono">{{ name }}</td><td><div class="bar blue" style="width: {{ (100 * (-v) / top)|round|int }}%"></div></td><td>{{ '%+.2f'|format(v) }}</td></tr>{% endfor %}
+</table>
+<p class="note"><b>Important:</b> "Benign" means the model did not flag the file. It does not mean the file is verified safe. Only a malware analyst can confirm a file's real status.</p>
+<p><a class="button" href="{{ url_for('scan') }}">Scan another file</a></p>
+{% endblock %}
